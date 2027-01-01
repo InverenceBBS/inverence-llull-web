@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marketing mix modeling con IA: simula, optimiza y prevé | Llull</title>
+<meta name="description" content="Pregunta con tus palabras qué vendería un plan de medios, cómo repartir el presupuesto de marketing o cómo será el próximo trimestre. IA sobre un modelo de marketing mix de tu negocio.">
+<link rel="canonical" href="https://www.inverence-llull.com/es/">
+<link rel="alternate" hreflang="en" href="https://www.inverence-llull.com/">
+<link rel="alternate" hreflang="es" href="https://www.inverence-llull.com/es/">
+<link rel="alternate" hreflang="x-default" href="https://www.inverence-llull.com/">
+<meta property="og:title" content="Marketing mix modeling con IA: simula, optimiza y prevé | Llull">
+<meta property="og:description" content="Pregunta con tus palabras qué vendería un plan de medios, cómo repartir el presupuesto de marketing o cómo será el próximo trimestre. IA sobre un modelo de marketing mix de tu negocio.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.inverence-llull.com/assets/share-es.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.inverence-llull.com/#inverence", "name": "Inverence", "url": "https://inverence.com/", "logo": "https://www.inverence-llull.com/assets/inverence.png", "email": "info@inverence.com"}, {"@type": "WebSite", "@id": "https://www.inverence-llull.com/#site", "name": "Llull", "url": "https://www.inverence-llull.com/", "inLanguage": ["en", "es"], "publisher": {"@id": "https://www.inverence-llull.com/#inverence"}}, {"@type": "Service", "name": "Llull", "serviceType": "Marketing mix modelling", "description": "Pregunta con tus palabras qué vendería un plan de medios, cómo repartir el presupuesto de marketing o cómo será el próximo trimestre. IA sobre un modelo de marketing mix de tu negocio.", "url": "https://www.inverence-llull.com/es/", "provider": {"@id": "https://www.inverence-llull.com/#inverence"}}]}</script>
+<meta property="og:url" content="https://www.inverence-llull.com/es/">
+<link rel="icon" href="../assets/icon.png">
+<link rel="apple-touch-icon" href="../assets/icon.png">
+<link rel="preload" href="../assets/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-page="home">
+<header>
+  <div class="wrap">
+    <div class="brand" role="img" aria-label="Llull"><span class="logo word"></span></div>
+    <nav class="top"><a href="guia/">Guía</a><a href="../" lang="en" hreflang="en">English</a><a href="#contact">Contacto</a></nav>
+  </div>
+</header>
+<main>
+<section class="hero" data-section="intro">
+  <div class="wrap intro">
+    <div>
+      <h1>Pregunta qué pasará antes de invertir</h1>
+      <p class="lede">Pregunta a Llull con tus palabras qué vendería un plan de medios, cómo repartir el presupuesto o cómo será el próximo trimestre. Las respuestas salen de un modelo de tu negocio, construido por nuestros expertos.</p>
+      <a class="btn" href="mailto:info@inverence.com">Hablemos</a>
+    </div>
+    <div class="ask">
+      <div class="asks" role="group" aria-label="Elige un escenario"><button type="button" data-ask="simulate" aria-pressed="false">Simular</button><button type="button" data-ask="optimise" aria-pressed="false">Optimizar</button><button type="button" data-ask="forecast" aria-pressed="false">Prever</button></div>
+      <p class="said" id="ask-q"></p>
+      <div class="ans" id="ask-a" aria-live="polite"></div>
+      <p class="note">Ejemplo inventado. Las respuestas reales salen de un modelo construido para tu negocio.</p>
+    </div>
+  </div>
+</section>
+<section data-section="contribution" style="padding-top:0">
+  <div class="wrap">
+    <h2>Descubre cuánto vende cada canal</h2>
+    <p class="lede" style="margin-bottom:2.5rem">Parte de tus ventas se habría producido igualmente. Mira cuáles trajo tu marketing.</p>
+    <figure>
+      <div class="bar-top">
+        <div class="seg" role="group" aria-label="Vista del gráfico"><button type="button" id="b-total" aria-pressed="false">Ventas totales</button><button type="button" id="b-split" aria-pressed="true">Qué las generó</button></div>
+        <ul class="legend" id="legend"><li><span class="sw" style="--c:var(--tv)"></span>TV</li><li><span class="sw" style="--c:var(--online)"></span>Publicidad online</li><li><span class="sw" style="--c:var(--search)"></span>Buscadores</li><li><span class="sw" style="--c:var(--season)"></span>Temporada, precio y promociones</li><li><span class="sw" style="--c:var(--base)"></span>Ventas base</li></ul>
+      </div>
+      <div class="plot" id="year" tabindex="0" role="group" aria-label="Ventas semanales de un año, separadas según qué las generó. Usa las flechas izquierda y derecha para leer cada semana."><div class="tip" id="tip" role="status" hidden></div></div>
+      <figcaption class="note">Datos inventados de un año de ventas semanales, en euros. La TV sigue vendiendo semanas después de acabar la campaña, y una promoción puede parecer un éxito de medios. El modelo separa ambas cosas.</figcaption>
+      <details><summary>Ver los datos en una tabla</summary><div class="scroll"><table id="year-table"><thead><tr><th scope="col">Periodo</th><th scope="col">TV</th><th scope="col">Publicidad online</th><th scope="col">Buscadores</th><th scope="col">Temporada, precio y promociones</th><th scope="col">Ventas base</th><th scope="col">Ventas totales</th></tr></thead><tbody></tbody></table></div></details>
+    </figure>
+  </div>
+</section>
+<section class="sim" data-section="price">
+  <div class="wrap">
+    <h2>¿Fue la publicidad o el precio de un rival?</h2>
+    <p class="lede">Caen las ventas y se culpa al plan de medios. Pero si un competidor bajó precios esa semana, recortar la publicidad puede empeorarlo. Cuando el precio importa en tu mercado, Llull distingue una cosa de la otra.</p>
+    <div class="price">
+      <div>
+        <div class="hist"><div class="row"><label for="price-own">Tu precio</label><output id="out-own" for="price-own"></output></div><input type="range" id="price-own" min="-15" max="15" step="1" value="0"></div>
+        <div class="hist"><div class="row"><label for="price-rival">El precio de tu competidor</label><output id="out-rival" for="price-rival"></output></div><input type="range" id="price-rival" min="-15" max="15" step="1" value="-10"></div>
+      </div>
+      <div>
+        <div class="eff total" id="eff-all" style="--c:var(--ink)"><div class="row"><span>Tus ventas</span><b></b></div><div class="bar"><i></i></div></div>
+        <div class="eff" id="eff-own" style="--c:var(--online)"><div class="row"><span>Por tu precio</span><b></b></div><div class="bar"><i></i></div></div>
+        <div class="eff" id="eff-rival" style="--c:var(--tv)"><div class="row"><span>Por el precio de tu competidor</span><b></b></div><div class="bar"><i></i></div></div>
+      </div>
+    </div>
+    <p class="say" id="price-say" style="margin-top:2rem" aria-live="polite"></p>
+    <p class="note" style="margin-top:.4rem">Ejemplo inventado con un solo competidor. Nuestros modelizadores deciden cómo entra el precio en cada modelo.</p>
+  </div>
+</section>
+<section data-section="bayesian">
+  <div class="wrap">
+    <h2>No esperes años para saber si la TV funciona</h2>
+    <p class="lede">Cuando un canal es nuevo o pequeño, tus datos no bastan para zanjar la discusión. Nuestros modelos bayesianos añaden lo que ya se sabe sobre la publicidad, para que puedas decidir antes.</p>
+    <figure class="bayes">
+      <h3 style="margin-bottom:1rem">¿La TV vende?</h3>
+      <div class="vs" aria-live="polite"><div id="by-data" style="--c:var(--season)"><p>Solo con tus datos</p><strong></strong><p class="rg"></p><div class="bar"><i></i></div></div><div id="by-both" style="--c:var(--tv)"><p>Con Llull</p><strong></strong><p class="rg"></p><div class="bar"><i></i></div></div></div>
+      <div class="hist"><div class="row"><label for="hist">Histórico de ventas que tienes</label><output id="hist-out" for="hist"></output></div>
+      <input type="range" id="hist" min="13" max="260" step="13" value="26"></div>
+      <figcaption class="note">Ejemplo inventado. Las barras muestran el rango probable; la línea marca el cero.</figcaption>
+    </figure>
+  </div>
+</section>
+<section class="sim" id="simulator" data-section="simulator">
+  <div class="wrap">
+    <h2>¿Dónde rinde más tu próximo euro?</h2>
+    <p class="lede">En cada canal, cada euro adicional vende un poco menos que el anterior. Mueve los controles para ver dónde rinde más el próximo.</p>
+    <div class="panels">
+      <div class="panel" id="p-tv" style="--c:var(--tv)">
+        <div class="row"><h3>TV</h3><output for="s-tv"></output></div>
+        <p class="next">El próximo euro vende <b></b></p>
+        <div class="plot"></div>
+        <input type="range" id="s-tv" min="0" max="100" step="1" aria-label="TV, presupuesto mensual">
+      </div>
+      <div class="panel" id="p-online" style="--c:var(--online)">
+        <div class="row"><h3>Publicidad online</h3><output for="s-online"></output></div>
+        <p class="next">El próximo euro vende <b></b></p>
+        <div class="plot"></div>
+        <input type="range" id="s-online" min="0" max="100" step="1" aria-label="Publicidad online, presupuesto mensual">
+      </div>
+      <div class="panel" id="p-search" style="--c:var(--search)">
+        <div class="row"><h3>Buscadores</h3><output for="s-search"></output></div>
+        <p class="next">El próximo euro vende <b></b></p>
+        <div class="plot"></div>
+        <input type="range" id="s-search" min="0" max="100" step="1" aria-label="Buscadores, presupuesto mensual">
+      </div>
+    </div>
+    <div class="result">
+      <dl>
+        <div class="big"><dt>Frente al plan actual</dt><dd id="r-diff"></dd></div>
+        <div><dt>Ventas por medios</dt><dd id="r-sales"></dd></div>
+        <div><dt>Presupuesto mensual</dt><dd id="r-spend"></dd></div>
+      </dl>
+      <div class="acts"><button type="button" class="btn" id="best">Buscar el mejor reparto</button><button type="button" class="btn alt" id="reset">Volver al plan actual</button></div>
+    </div>
+    <p class="note">Ejemplo inventado con tres canales. Tu modelo usa tus canales, tus ventas y tu histórico, y da un rango probable para el efecto de cada canal.</p>
+  </div>
+</section>
+<section data-section="method">
+  <div class="wrap two">
+    <div><h2>Por qué puedes fiarte de la respuesta</h2><p class="lede">Detrás de cada modelo hay un experto al que puedes preguntar lo que quieras.</p></div>
+    <dl class="qa">
+        <div><dt>Tu publicidad solo se apunta lo que vendió</dt><dd>La temporada, los festivos, el precio y las promociones se cuentan aparte.</dd></div>
+        <div><dt>Los efectos que duran también cuentan</dt><dd>La TV puede seguir vendiendo semanas después de la campaña. Esas ventas también están en la respuesta.</dd></div>
+        <div><dt>Las campañas pequeñas no se ignoran</dt><dd>Cuando una campaña es demasiado pequeña para medirla sola, el modelo puede usar también lo que muestran campañas similares.</dd></div>
+        <div><dt>Tú tienes el control</dt><dd>La IA prepara el escenario y una persona lo confirma antes de calcularlo. Nuestros expertos revisan los resultados contigo.</dd></div>
+    </dl>
+  </div>
+</section>
+<section class="contact" id="contact" data-section="contact">
+  <div class="wrap">
+    <h2>Tráenos tu duda de presupuesto</h2>
+    <p class="lede">Cuéntanos qué vendes, dónde te anuncias y qué tienes que decidir. Te diremos si un modelo puede ayudarte.</p>
+    <a class="mail" href="mailto:info@inverence.com">info@inverence.com</a>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap"><span class="logo inverence" role="img" aria-label="Inverence"></span><span>Llull es un producto de Inverence</span></div>
+</footer>
+<script type="application/json" id="i18n">{"locale": "es-ES", "k": " mil", "week": "Semana", "weeks": "Semanas", "total": "Ventas totales", "series": {"tv": "TV", "online": "Publicidad online", "search": "Buscadores", "season": "Temporada, precio y promociones", "base": "Ventas base"}, "ask": {"before": "Antes", "after": "Escenario", "point": "Semana {w}: {v}, entre {lo} y {hi}", "simulate": {"q": "¿Y si el mes pasado hubiéramos pasado 15.000 € de TV a publicidad online?", "big": "Habríais vendido unos {v} más", "range": "Tú confirmas el escenario antes de calcularlo.", "cap": "Ventas del mes pasado por canal"}, "optimise": {"q": "¿Cuál es el mejor reparto para 100.000 € al mes?", "big": "Con menos TV venderías unos {v} más", "range": "El presupuesto total no cambia. Puedes poner límites a cada canal.", "cap": "Presupuesto mensual de cada canal"}, "forecast": {"q": "¿Cuánto venderemos el próximo trimestre con este plan?", "big": "Unos {v} en 13 semanas", "range": "Lo más probable es que sean entre {lo} y {hi}.", "cap": "Previsión de ventas semanales, con su margen"}}, "bayes": {"range": "Cada euro vende entre {lo} y {hi}", "no": "No se sabe", "yes": "Sí, vende", "months": "{n} meses", "year": "1 año", "years": "{n} años"}, "price": {"lost": "Has perdido un {v} de ventas por el precio de un competidor. Recortar tu publicidad no las recuperaría.", "won": "Has ganado un {v} de ventas porque un competidor subió precios. No le des el mérito a la campaña.", "level": "Tu competidor no se ha movido, así que todo el cambio viene de tu precio. Ahora mueve el suyo."}, "chartLabel": "Ventas semanales de un año, separadas según qué las generó. Usa las flechas izquierda y derecha para leer cada semana."}</script>
+<script src="../assets/site.js"></script>
+<script src="../assets/analytics.js"></script>
+</body>
+</html>
